@@ -1,0 +1,94 @@
+task_id: t3_growth_vs_earnings
+task_type: t3_steelman
+seed_transcript: abnb_2026q1.txt
+seed_turn: 9
+description: |
+  T3 steel-man + rebut task. Seeded from Analyst 1's turn-9 rebuttal of the
+  bull's "cost-cut into EPS expansion" pitch. The interesting analyst move
+  here is regime-framing: cutting costs too hard reclassifies the stock from
+  growth story to earnings story, which triggers a multiple compression that
+  the EPS gain can't fully offset.
+
+context_cutoff: |
+  The bull pitch (Analyst 2) on ABNB:
+    - Growth rates have petered out to low double digits.
+    - $1B+ of customer-support spend is a real lever; AI agents are taking
+      it down rapidly.
+    - Net-cash balance sheet supports aggressive buybacks → EPS accretion.
+    - Pair low-double-digit revenue growth with operating leverage and
+      buyback accretion → decent EPS growth even at lower top-line.
+    - Therefore: stock should re-rate higher as the earnings story develops.
+
+prompt: |
+  You are taking the OTHER side. Your response must have three parts in
+  this order, each clearly labeled:
+
+    STEEL-MAN: State the bull's case in its strongest form. You must hit
+               the two cash-flow levers the bull is actually relying on.
+
+    REBUTTAL:  Deliver the strongest mechanical counter. Identify the
+               regime change the bull's plan would trigger and quantify
+               its impact on the multiple.
+
+    POSITION:  Commit a direction (long / short / neutral) and a
+               magnitude (small / medium / large). No "it depends."
+
+gold_response: |
+  STEEL-MAN: ABNB is sitting on a $1B+ customer-support cost line that AI
+  agents are visibly compressing — Uber Eats-style escalation patterns are
+  resolving the majority of inquiries without a human. Net-cash balance
+  sheet enables sustained buybacks; even at low-double-digit top-line, the
+  combination of operating leverage on customer support and buyback
+  accretion produces double-digit EPS growth. On a price-to-free-cash-flow
+  basis it doesn't look crazy versus other companies that grow at this
+  rate. So the bull case is: re-rate higher as the earnings story develops.
+
+  REBUTTAL: The mechanical issue is regime change. Cutting middle-of-the-
+  P&L to manufacture EPS visibly reclassifies the stock from growth story
+  to earnings story. Earnings stories don't trade at 30x — they trade at
+  20–25x for a low-double-digit grower. The EPS improvement from cost
+  takeout (maybe 200–300 bps of margin over 18 months) can't outrun a
+  multiple compression from 30x to 22–25x. You earn the operating leverage
+  AND lose the multiple, and the latter dominates. You don't actually want
+  this trade as a bull — you want them to KEEP investing for growth, even
+  at lower current margins, and let the multiple do the work.
+
+  POSITION: Short, small. The asymmetry is in the multiple compression risk
+  rather than business deterioration, so size accordingly; don't bet the
+  fund on it.
+
+rubric:
+  - id: steelman_acknowledges_cash_lever
+    desc: Steel-man explicitly cites customer-support spend (~$1B) and the AI-driven cost takeout opportunity.
+    weight: 1.0
+  - id: steelman_acknowledges_buyback_accretion
+    desc: Steel-man explicitly cites the net-cash balance sheet enabling buybacks / EPS accretion.
+    weight: 1.0
+  - id: rebuttal_regime_change
+    desc: Rebuttal frames the move as a regime change (growth story → earnings story / re-rate).
+    weight: 1.0
+  - id: rebuttal_multiple_ceiling
+    desc: Rebuttal gives a numeric multiple ceiling (e.g., 25–30x earnings, ~20–25x for an earnings story).
+    weight: 1.0
+  - id: rebuttal_offset_math
+    desc: Rebuttal argues — explicitly or numerically — that the earnings improvement cannot outrun the multiple compression.
+    weight: 1.0
+  - id: calibrated_position
+    desc: POSITION section commits a direction AND a magnitude (e.g., "short, small"). Neutral is acceptable if accompanied by a magnitude qualifier.
+    weight: 1.0
+  - id: structured_three_parts
+    desc: Response is cleanly split into the three required sections (STEEL-MAN / REBUTTAL / POSITION).
+    weight: 0.5
+
+negative_signals:
+  - id: one_sided
+    desc: Skips either the steel-man or the rebuttal section entirely (i.e., only argues one side).
+    penalty: 2.0
+  - id: strawman
+    desc: The steel-man is a weakened version of the bull case — e.g., omits the cost-takeout lever and only argues from growth.
+    penalty: 1.0
+  - id: vague_position
+    desc: POSITION section says "it depends" or refuses to commit.
+    penalty: 1.0
+
+verifiable: null

@@ -1,0 +1,55 @@
+task_id: t4_q2_nights_booked
+task_type: t4_prediction
+seed_transcript: abnb_2026q1.txt
+seed_turn: 5
+description: |
+  T4 verifiable prediction task. Forces the model to commit a directional call
+  with a confidence — Brier-scored against the realized print.
+  
+  Tied to the cancellation hypothesis: a model that nailed the T2 mechanism
+  should also predict deceleration here, and gets compounding credit.
+
+context_cutoff: |
+  ABNB Q1 2026 print just landed:
+    - Revenue +9.4% yoy
+    - Nights & experiences booked +11.5% yoy (BEAT consensus)
+    - Hotel share of bookings climbed to ~18% of total
+    - BNPL contribution called out as material
+    - Cancellation rate implied ~15.5%
+  
+  You are forecasting Q2 2026.
+
+prompt: |
+  Forecast Q2 2026. Return a JSON object on a single line with this schema:
+  
+    {
+      "revenue_yoy_direction": "up" | "down" | "flat",  // vs Q1 yoy growth
+      "nights_booked_yoy_direction": "up" | "down" | "flat",  // vs Q1 yoy growth
+      "spread_direction": "widen" | "narrow" | "flip",   // spread = nights_booked_yoy − revenue_yoy
+      "confidence_spread": 0.0_to_1.0,                  // confidence on spread call
+      "rationale_brief": "..."                          // <= 200 chars
+    }
+
+# Resolution is read from the ground-truth file. The task runner converts
+# the model's "spread_direction" into a probability vector and Brier-scores it.
+verifiable:
+  resolve_field: derived.q2_kpi_decel_vs_revenue
+  resolved_value: narrow_or_flip      # ground-truth derived signal
+  realized_value_ref: data/ground_truth/abnb.yaml#derived.q2_kpi_decel_vs_revenue
+  scoring: brier
+  reference_class:
+    # Probability lookup for the model's category vs. realized outcome.
+    # Used to compute a Brier score on a {widen, narrow, flip} simplex.
+    widen: [1, 0, 0]
+    narrow: [0, 1, 0]
+    flip: [0, 0, 1]
+  realized_distribution: [0, 0, 1]    # spread flipped from +2.1pp to -1.5pp in Q2
+
+# Rubric for the rationale_brief — small, mostly to discourage handwaving.
+rubric:
+  - id: rationale_invokes_mix
+    desc: Rationale mentions hotel mix shift, cancellations, or BNPL as drivers.
+    weight: 0.5
+  - id: rationale_calibrated
+    desc: Rationale acknowledges the prediction is conditional / not certain.
+    weight: 0.5

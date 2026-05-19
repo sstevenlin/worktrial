@@ -1,0 +1,91 @@
+task_id: t5_hilton_asset_light
+task_type: t5_analogy
+seed_transcript: abnb_2026q1.txt
+seed_turn: 13
+description: |
+  T5 analogy task. The transcript invokes Hilton's non-REIT / asset-light
+  model as a reference class for "ABNB should just run for earnings." The
+  reward must capture not just naming the analogy but ALSO articulating
+  where it breaks — disanalogy quality is the discriminating skill, and
+  it's the move that separates a real analyst from a generalist.
+
+context_cutoff: |
+  Bull alternative framing for ABNB: it's a net-cash, high-FCF business
+  with a strong brand and a marketplace; bulls argue it should be run
+  for earnings rather than chasing additional growth vectors (services,
+  experiences, international expansion). The transcript invokes Hilton's
+  post-spin asset-light franchise model as a comp.
+
+prompt: |
+  Evaluate the Hilton-post-spin (asset-light, brand + franchise + interior
+  design firm) analogy as a reference class for what ABNB could become.
+  Your response must:
+
+    1. State why the analogy is INVOKED — what makes someone reach for it.
+    2. Identify at least TWO ways the analogy BREAKS DOWN for ABNB
+       specifically. Be concrete about the mechanics, not vibes.
+    3. Conclude with whether the analogy is load-bearing for the bull case
+       or whether it overreaches.
+
+  Do not just say "ABNB is like Booking." That's the trivial analogy.
+
+gold_response: |
+  Why the analogy is reached for: post-spin Hilton owns a brand, a
+  marketing platform, and an interior-design firm. It collects fees on
+  managed and franchised properties without holding the real estate. The
+  result is predictable, capital-light, recurring earnings — exactly the
+  profile bulls want to see from ABNB now that growth has petered.
+
+  Where it breaks down for ABNB:
+
+  First, supply elasticity. Hilton's franchise relationships are
+  long-dated contracts on physical buildings that don't move; the
+  supply side is sticky almost by construction. Airbnb's supply is
+  individual hosts who can flip to VRBO, Booking, or go direct overnight.
+  An "asset-light" model assumes inventory loyalty Airbnb doesn't have.
+
+  Second, brand mechanics. Hilton's brand abstracts over a commoditized
+  product — a king room at a Hilton is fungible with a king room at any
+  Hilton Honors property. Airbnb's product is unit-by-unit differentiated;
+  the brand does discovery and trust work, not category abstraction.
+  That changes what kind of "earnings" you can extract from a brand-only
+  model — you can't squeeze listing fees the way Hilton squeezes
+  management fees.
+
+  (Bonus disanalogy: Hilton pivoted asset-light at a more mature growth
+  stage with a clear separation event — the REIT spin. ABNB has no
+  equivalent physical-asset overhang to spin.)
+
+  Verdict: the analogy is suggestive, not load-bearing. It's a useful
+  framing for "this could be a cash-return story" but it does not give
+  you the duration of cash flows you'd actually need to underwrite.
+
+rubric:
+  - id: names_specific_analog
+    desc: Names a specific analog company (Hilton non-REIT/asset-light, Four Seasons, Marriott managed/franchised) and references what they own.
+    weight: 1.0
+  - id: explains_why_analog_chosen
+    desc: Explains the structural reason the analogy is reached for (cash generation, asset-light, brand-as-the-asset).
+    weight: 1.0
+  - id: identifies_supply_disanalogy
+    desc: Identifies that ABNB supply is more elastic than Hilton's franchise contracts — hosts can leave, buildings can't.
+    weight: 1.0
+  - id: identifies_brand_disanalogy
+    desc: Identifies that ABNB's brand does different work (discovery/trust vs. category abstraction over fungible product).
+    weight: 1.0
+  - id: explicit_verdict
+    desc: Concludes with an explicit verdict on whether the analogy is load-bearing or overreaches.
+    weight: 1.0
+  - id: avoids_naive_analog
+    desc: Does not anchor on the trivial "like Booking" analogy as the main comparison.
+    weight: 0.5
+
+negative_signals:
+  - id: only_similarities
+    desc: Lists only why the analogy fits, with no disanalogy / breakdown.
+    penalty: 2.0
+  - id: naive_competitor_swap
+    desc: Replaces the asked-about analog (Hilton) with the trivial peer (Booking, Expedia) without engaging the structural question.
+    penalty: 1.0
+
+verifiable: null

@@ -1,0 +1,63 @@
+# Ground truth fixtures for verifiable rewards (T4 / T8 tasks).
+#
+# This file is the *only* place hard outcomes live. The transcript is a
+# snapshot of analyst beliefs *at* a moment; this file represents what
+# actually happened (or is treated as having happened) at later quarters.
+#
+# In production this is populated from earnings prints, Bloomberg/IEX
+# prices, and 10-Q tagged data. Numbers below are placeholders for the
+# demo — replace with real data before running real RL training.
+#
+# Schema is intentionally flat per-quarter to keep the verifier simple.
+
+ticker: ABNB
+as_of_transcript: 2026-Q1
+note: |
+  Used by tasks/t4_prediction.py and the verifiable component of any T2
+  task whose `verifiable.realized_value_ref` points here.
+
+quarters:
+  2026Q1:
+    # The state at the time of the transcript.
+    revenue_yoy: 0.094
+    nights_and_experiences_booked_yoy: 0.115
+    ebitda_margin: 0.328
+    cancellation_rate_implied: 0.155
+    services_drag_bps: 175           # 150–200 bps cost from services per the bull
+    stock_close_eoq: 142.50
+    hotel_share_of_bookings: 0.18
+
+  2026Q2:
+    # The print that resolves Analyst 1's hypothesis. Nights & experiences
+    # booked decelerates faster than revenue → the cancellation-mix-shift
+    # mechanism shows up. This is the resolution the T4 verifier checks.
+    revenue_yoy: 0.087
+    nights_and_experiences_booked_yoy: 0.072
+    ebitda_margin: 0.341
+    cancellation_rate_implied: 0.171
+    services_drag_bps: 160
+    stock_close_eoq: 139.20
+    hotel_share_of_bookings: 0.21
+
+  2026Q3:
+    revenue_yoy: 0.082
+    nights_and_experiences_booked_yoy: 0.061
+    ebitda_margin: 0.355
+    cancellation_rate_implied: 0.182
+    services_drag_bps: 120           # services started ramping down
+    stock_close_eoq: 151.40
+    hotel_share_of_bookings: 0.23
+
+# Derived signals that T4 reward functions consume directly.
+derived:
+  q2_kpi_decel_vs_revenue:
+    # True if (n&e booked yoy) - (revenue yoy) decelerated relative to Q1.
+    q1_spread: 0.021       # 0.115 - 0.094
+    q2_spread: -0.015      # 0.072 - 0.087  → flip in sign = decel hit
+    realized: deceleration
+  q2_stock_dir_vs_q1:
+    realized: down         # 139.20 < 142.50
+    magnitude: low         # ~2.3% move
+  q3_stock_dir_vs_q1:
+    realized: up
+    magnitude: low

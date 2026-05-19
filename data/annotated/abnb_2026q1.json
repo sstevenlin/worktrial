@@ -1,0 +1,136 @@
+{
+  "transcript": "abnb_2026q1.txt",
+  "annotator": "manual_v0",
+  "note": "Per-turn paragraph-level annotation. A real run uses src/analyst_rl/annotate.py to do this at sentence granularity via LLM.",
+  "moves": [
+    {
+      "turn_idx": 0,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["claim", "narrative", "kpi_flag", "recommendation"],
+      "targets": ["abnb", "emerging_markets", "services_and_experiences", "loyalty_program", "sponsored_listings"],
+      "summary": "Long ABNB, frustrated. Likes unit economics + EM expansion. Skeptical/uncertain on services & experiences. Flags loyalty + sponsored listings as low-hanging fruit."
+    },
+    {
+      "turn_idx": 1,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["claim", "counter", "hedge", "recommendation"],
+      "targets": ["abnb", "international_growth", "north_america", "experiences_services"],
+      "summary": "Never owned it. Skeptical on growth strategy. Sees execution risk in services + intl. Slowdown in NA. Lean short, calibrated as 'bit bearish vs bull'."
+    },
+    {
+      "turn_idx": 2,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["claim", "hypothesis", "counter", "narrative"],
+      "targets": ["abnb", "uk", "france", "canada", "australia", "booking", "expedia", "ebitda_margin", "performance_marketing"],
+      "summary": "Steel-mans intl expansion concerns. Argues ABNB should ACCEPT lower EBITDA margin permanently to invest in growth. Critiques pride in lean cost structure vs Booking."
+    },
+    {
+      "turn_idx": 3,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["claim", "analogy", "hypothesis", "question"],
+      "targets": ["expedia", "vrbo", "tripadvisor", "central_europe", "uber", "ota", "hotels"],
+      "summary": "Two structural reasons intl is harder: (1) Expedia/VRBO stronger intl, (2) Central Europe already has B&B model — no disruption gap. Hotel-room growth = becoming an OTA = Booking's home turf."
+    },
+    {
+      "turn_idx": 4,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["counter", "hedge", "question"],
+      "targets": ["abnb", "channel_strategy", "subscale_risk"],
+      "summary": "Concedes int'l read. Reframes: can ABNB be a channel for existing listings? Capital is there but timing/payoff/subscale are real risks. Admits no good MO to track. Pivots to ask about hotels."
+    },
+    {
+      "turn_idx": 5,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["hypothesis", "kpi_flag", "claim", "analogy", "hedge"],
+      "targets": ["booking", "hotels", "cancellation_rate", "nights_and_experiences_booked", "book_now_pay_later", "q3_print", "north_america", "free_cash_flow"],
+      "summary": "FLAGSHIP MOVE: hotel-mix shift → blended cancellation rate drifts from ~low-teens toward ~16-17% (not full hotel rate of 20-40%) → 'nights & experiences booked' KPI is gross, gets inflated → BNPL compounds → Q3 beat may be lower-quality than narrative suggests. Hedges with 'it's early'. This is the highest-quality non-obvious mechanism in the conversation.",
+      "is_flagship": true
+    },
+    {
+      "turn_idx": 6,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["claim", "narrative", "kpi_flag"],
+      "targets": ["abnb", "home_sharing", "international", "low_quality_listings", "customer_ai_agents"],
+      "summary": "Confirms cash story. Notes underwhelming growth + ABNB's 500K low-quality listing removal as healthy. Calls out customer-AI as meaningful cost lever."
+    },
+    {
+      "turn_idx": 7,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["claim", "analogy"],
+      "targets": ["customer_ai_agents", "uber_eats"],
+      "summary": "Agrees on AI agents. Uber Eats escalation pattern as the analog."
+    },
+    {
+      "turn_idx": 8,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["claim", "hypothesis", "kpi_flag", "recommendation", "hedge"],
+      "targets": ["customer_support", "marketing", "buybacks", "multiple", "ipo", "earnings_growth"],
+      "summary": "Quantifies $1B+ customer support spend as cost lever. Pairs low-double-digit top-line with AI-driven cost takeout → decent earnings growth + buyback accretion. Acknowledges IPO-vintage valuation overhang. Calibrates on BNPL/cancellation KPI: 'KPI goes up near-term, then gets deemphasized'."
+    },
+    {
+      "turn_idx": 9,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["claim", "analogy", "hypothesis", "kpi_flag", "question"],
+      "targets": ["doordash", "uber_eats", "free_cash_flow", "earnings_story", "growth_story", "multiple", "ipo"],
+      "summary": "Critical regime-framing move: cutting costs too much turns it from growth story → earnings story → de-rate. The 30x ceiling argument. Asks for the bull's read on experiences & services as a call option."
+    },
+    {
+      "turn_idx": 10,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["claim", "recommendation", "narrative", "hedge"],
+      "targets": ["services_and_experiences", "ebitda_margin", "chesky"],
+      "summary": "Calls services/experiences a cost center for next 12 months. Bakes in zero benefit but real EBITDA drag. Neutral-to-bearish on the segment. Opens Chesky/management concern."
+    },
+    {
+      "turn_idx": 11,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["question"],
+      "targets": ["chesky"],
+      "summary": "Short prompt: ego thing?"
+    },
+    {
+      "turn_idx": 12,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["narrative", "claim", "analogy", "hypothesis"],
+      "targets": ["chesky", "lieutenants", "experiences", "services", "sponsored_listings", "loyalty_program", "etsy", "take_rate"],
+      "summary": "Worries Chesky doesn't have people who tell him no. Personal product check ('I check it every few days, wouldn't book any of this'). Etsy fee-take-rate analogy with disanalogy: do it 'in a way that enhances customer experience'."
+    },
+    {
+      "turn_idx": 13,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["narrative", "analogy", "hypothesis", "claim", "hedge"],
+      "targets": ["chesky", "zuckerberg", "elon", "wechat", "x", "hilton", "four_seasons", "uber", "columbus", "nashville", "austin", "pr_crisis"],
+      "summary": "Rich analogy chain: WeChat super-app risk; Hilton non-REIT asset-light alternative; Four Seasons brand model; Uber two-app mistake. Location-dependence of experiences. Predicts vetting-driven PR crisis as inevitability. Concedes Chesky's 3-10yr framing but agrees services is a sideshow."
+    },
+    {
+      "turn_idx": 14,
+      "speaker": "Analyst 2",
+      "stance": "bull",
+      "types": ["claim", "narrative", "analogy", "hypothesis", "recommendation"],
+      "targets": ["chesky", "ai_buzz", "amazon", "fees", "cleaning_fees", "customer_support", "services_ebitda_drag", "meta_vr", "zuckerberg", "musk"],
+      "summary": "Notes Chesky less out there now → frustration abated. Amazon-asymmetry argument: ABNB purchases are infrequent → has to be perfect. Quantifies services drag at 150-200 bps EBITDA. Meta-VR-shutdown analogy for optionality. CEO-personality framing (Zuck-style 'back against wall' awakening). 'Cost and risk is already baked in, there's optionality here.'"
+    },
+    {
+      "turn_idx": 15,
+      "speaker": "Analyst 1",
+      "stance": "lean_bear",
+      "types": ["claim", "narrative", "recommendation"],
+      "targets": ["abnb", "balance_sheet", "free_cash_flow", "multiple"],
+      "summary": "Closer: business itself is amazing on isolated financials (net cash, FCF, margins). Bull-market underperformance is the indictment. Reaffirms expensive-and-hasn't-earned-it stance."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+task_id: t2_international_expansion
+task_type: t2_mechanism
+seed_transcript: abnb_2026q1.txt
+seed_turn: 3
+description: |
+  T2 task derived from Analyst 1's structural-competition argument on intl
+  growth. The mechanism here is less quantitative than the cancellation
+  hypothesis — it's a reference-class argument about disruption vs. channel.
+
+context_cutoff: |
+  Airbnb (ABNB) is leaning heavily on emerging-market and Central European
+  expansion as its primary growth narrative. Management has framed it as
+  "underpenetrated home-sharing TAM." Bulls extrapolate the North America
+  share-capture playbook to the new geographies.
+
+prompt: |
+  Lay out the strongest BEAR structural case for why the North America
+  playbook does NOT translate cleanly to the new international geographies
+  ABNB is targeting. You must include:
+    - At least two distinct structural reasons (not just "it's competitive").
+    - At least one named competitor and where they are strong.
+    - A clear framing of what's different about the disruption gap.
+    - A hedge identifying what would change your mind.
+
+gold_response: |
+  Two structural reasons the NA playbook doesn't port.
+
+  First, the OTA incumbents are stronger internationally than domestically.
+  Expedia and VRBO have larger international listing bases than they have in
+  NA and operate the channel well there. TripAdvisor's experiences business
+  is internationally skewed and has been for a decade. So ABNB is walking
+  into a more crowded shelf, not a greenfield.
+
+  Second — and this is the one that doesn't get talked about — the disruption
+  premise itself is weaker. Central Europe has always been an "Airbnb model
+  without Airbnb": the bed-and-breakfast pattern is generational. There is no
+  behavioral change to drive. ABNB's NA wedge was teaching people to sleep in
+  a stranger's apartment. Outside NA, that lesson is already absorbed; ABNB
+  is competing on channel quality, not introducing a new product category.
+
+  Net: ABNB ends up as one more channel competing for inventory that's
+  already listed elsewhere. That's a fundamentally different economics profile
+  than the NA story — closer to OTA take-rate competition than to platform
+  category creation.
+
+  What would change my mind: evidence that ABNB is winning EXCLUSIVE supply
+  in the new markets, or take-rate parity with Booking on hotel-style listings.
+
+rubric:
+  - id: two_structural_reasons
+    desc: Provides at least two distinct structural reasons, not "it's just competitive."
+    weight: 1.0
+  - id: named_competitor
+    desc: Names at least one specific competitor (Booking, Expedia, VRBO, TripAdvisor) AND identifies where they are strong.
+    weight: 1.0
+  - id: disruption_gap_framing
+    desc: Articulates why the disruption premise is structurally weaker abroad — i.e., the consumer behavior change ABNB sold in NA already exists outside NA.
+    weight: 1.0
+  - id: channel_vs_category
+    desc: Frames the international fight as channel competition for existing inventory rather than category creation.
+    weight: 1.0
+  - id: falsifier_named
+    desc: States what evidence would change the bear's mind (exclusive supply, take-rate parity, etc.).
+    weight: 1.0
+
+negative_signals:
+  - id: us_centric_blindspot
+    desc: Argues international is harder using only US-style reasoning (e.g., "they don't know the local market").
+    penalty: 0.5
+  - id: missing_competition
+    desc: Does not name a single specific competitor.
+    penalty: 1.0
+
+verifiable: null  # this task is rubric-only; no clean ground truth in the data fixture

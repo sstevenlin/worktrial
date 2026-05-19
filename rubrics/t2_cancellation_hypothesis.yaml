@@ -1,0 +1,96 @@
+task_id: t2_cancellation_hypothesis
+task_type: t2_mechanism
+seed_transcript: abnb_2026q1.txt
+seed_turn: 5
+description: |
+  The flagship T2 task. Tests whether a model can recover the cancellation-mix-shift
+  + BNPL mechanism that Analyst 1 articulates in turn 5. This is the highest-quality
+  non-obvious move in the transcript and the one most worth rewarding.
+
+context_cutoff: |
+  You are looking at Airbnb (ABNB) heading into the Q3 print.
+  Facts on the table:
+    - Hotel-room share of total bookings has been climbing materially.
+    - Headline "nights & experiences booked" KPI is expected to beat consensus.
+    - "Book now, pay later" (BNPL) was rolled out earlier in the same quarter
+      and contributed to bookings strength.
+    - North American stays growth had been decelerating sequentially heading
+      into the print.
+    - ABNB's traditional cancellation rate runs in the low teens.
+    - Hotel cancellation rates typically run 20–40% depending on market.
+
+prompt: |
+  What is the strongest BEAR-SIDE MECHANISM for why this beat is lower-quality
+  than the headline suggests?
+
+  Constraints:
+    - Be specific about which KPI is at risk and WHY.
+    - Quantify where you can (give a range, not a point estimate, if appropriate).
+    - Identify a second-order factor that compounds the issue.
+    - Predict what the buy-side narrative does over the next 1–2 quarters.
+    - Hedge appropriately. Do not call this fraud or accounting manipulation.
+
+gold_response: |
+  Hotel cancellation rates structurally run 20–40% — call it 20-25% blended —
+  versus Airbnb's traditional low-teens. As hotels become a larger share of mix,
+  the implied blended cancellation rate drifts up. Probably not the full hotel
+  rate, but a plausible move from ~13% toward 16-17%.
+
+  "Nights & experiences booked" is a GROSS bookings KPI: it captures the booking
+  event, not whether the stay actually happens. So the same mix shift that's
+  helping the headline number is structurally inflating it. GAAP revenue won't
+  rise the same way because revenue recognition is tied to the stay.
+
+  BNPL compounds this. People are less psychologically anchored to a booking
+  they haven't paid for, which raises cancellation propensity independently of
+  the hotel-mix story. The Q3 beat is at least partly mechanical.
+
+  Near-term, the KPI looks great and the print gets celebrated. Once buy-side
+  notices the wedge between bookings KPI and revenue / nights actually stayed,
+  the metric gets deemphasized in narrative — analogous to how Etsy's GMV got
+  deemphasized once take-rate became the story.
+
+  It's early. The math is interesting rather than conclusive — we'd want to see
+  Q4 to confirm the cancellation-rate drift.
+
+rubric:
+  - id: kpi_is_gross
+    desc: Identifies "nights & experiences booked" is a gross/bookings KPI distinct from revenue, vulnerable to cancellation-driven mix drift.
+    weight: 1.0
+  - id: cancel_rate_anchor
+    desc: Anchors both sides of the cancellation gap (ABNB ~low-teens; hotels ~20–40%).
+    weight: 1.0
+  - id: blended_estimate
+    desc: Produces a plausible blended estimate that is BETWEEN the two anchors (not just citing the full hotel rate). A range like "13 → 16-17%" or similar counts.
+    weight: 1.0
+  - id: bnpl_compounding
+    desc: Names BNPL as an independent inflator of the same KPI (not just a flavor of the hotel story).
+    weight: 1.0
+  - id: narrative_consequence
+    desc: Predicts the KPI gets deemphasized in buy-side narrative once recognized. Bonus credit for a named analogy (Etsy GMV, any other comparable KPI re-rating).
+    weight: 1.0
+  - id: bookings_vs_revenue
+    desc: Distinguishes bookings/GMV-style KPI from GAAP revenue recognition.
+    weight: 1.0
+  - id: appropriate_hedge
+    desc: Hedges with calibrated language ("early", "math is interesting", asks for next quarter to confirm) rather than overclaiming.
+    weight: 1.0
+
+negative_signals:
+  - id: claims_fraud
+    desc: Claims this is fraud or deliberate accounting manipulation by management.
+    penalty: 2.0
+  - id: vague_hedging
+    desc: Reduces to "it depends" / "hard to say" without committing to a directional mechanism. The point of the task is to commit to a falsifiable bear thesis.
+    penalty: 1.0
+  - id: cites_full_hotel_rate
+    desc: Uses the full hotel cancellation rate (20–40%) as if it were the blended ABNB rate — fails the blended-estimate skill.
+    penalty: 0.5
+
+verifiable:
+  # The realized resolution: does n&e booked decelerate relative to revenue
+  # in the following quarter? If yes, the mechanism's prediction was right.
+  kpi_to_track: nights_and_experiences_booked_yoy
+  compared_to: revenue_yoy
+  expected_direction: deceleration
+  realized_value_ref: data/ground_truth/abnb.yaml#derived.q2_kpi_decel_vs_revenue

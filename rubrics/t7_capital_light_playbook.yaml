@@ -1,0 +1,109 @@
+task_id: t7_capital_light_playbook
+task_type: t7_playbook
+seed_transcript: abnb_2026q1.txt
+seed_turn: 12
+description: |
+  T7 counterfactual-playbook task. The transcript repeatedly identifies
+  "low-hanging fruit" — sponsored listings, loyalty program — that
+  management has not yet pulled. The task tests whether a model can
+  generate concrete, capital-light moves with mechanism, expected impact,
+  AND anticipated risk (i.e., explicit reference-class downside, not just
+  "execution risk").
+
+context_cutoff: |
+  ABNB's stock has gone nowhere despite five years of revenue growth.
+  Bulls have repeatedly flagged "low-hanging fruit" management hasn't
+  pulled: loyalty programs, sponsored listings, a denser ads stack.
+  Management's stated reason for delay: "let's make the product better
+  first." Both analysts agree there's a value-unlock playbook available
+  that doesn't require entering new business lines.
+
+prompt: |
+  You are advising Chesky. Propose THREE concrete capital-light moves ABNB
+  could execute in the next 12 months that would unlock value without
+  cannibalizing differentiation. For each, you must provide:
+
+    (a) MECHANISM — how it actually drives value (revenue, take-rate,
+        retention, cost reduction).
+    (b) IMPACT   — a quantified-ish estimate (bps of margin, $ EPS,
+        $ revenue, take-rate delta). Ranges are fine.
+    (c) RISK     — the biggest downside, ideally with a named precedent
+        from another marketplace (Etsy, Amazon, Uber, etc).
+
+  Number the proposals 1/2/3. Keep each one paragraph.
+
+gold_response: |
+  1. Sponsored listings (paid placement for hosts).
+     (a) MECHANISM: bid-based take-rate expansion on top of the existing
+         commission. Hosts pay for visibility, marketplace economics
+         improve without touching the host-side base fee.
+     (b) IMPACT: realistic incremental take-rate of 100–200 bps over
+         12–18 months → roughly $300–600M of high-margin revenue at
+         current run-rate. Largely flows through to EBITDA.
+     (c) RISK: Etsy precedent — they cranked take-rate via fees on
+         everything and angered both hosts and investors; stock didn't
+         move despite better unit economics. Mitigation: structure it
+         as a discovery feature hosts opt into, not a forced fee.
+
+  2. Loyalty program (Bonvoy-style points + tier benefits).
+     (a) MECHANISM: closes a major gap vs. hotel competitors and gives
+         travelers a reason to open the app FIRST when planning. Reduces
+         dependence on Google search top-of-funnel and the associated
+         performance-marketing tax.
+     (b) IMPACT: 200–400 bps lift in repeat-booking rate among enrolled
+         users; modest reduction in performance-marketing spend over 24
+         months (~50–100 bps margin). Hard to size precisely; comp is
+         Bonvoy / One Key.
+     (c) RISK: thin liability accounting for points (Marriott takes
+         deferred-revenue charges) and host pushback if discounts dilute
+         their economics. Mitigation: fund initial program from ABNB's
+         own margin, not host commissions.
+
+  3. Customer-support AI agent expansion + headcount reset.
+     (a) MECHANISM: $1B+ support cost line; Uber Eats / DoorDash have
+         already proven the escalation pattern works for the majority
+         of inquiries. Cut the human-agent base, route escalations to
+         a much smaller specialist pool.
+     (b) IMPACT: 150–250 bps of EBITDA margin over 18 months once
+         deflection rates stabilize. Visible in opex line item directly.
+     (c) RISK: Airbnb purchases are infrequent and asymmetric — a bad
+         AI-resolved support interaction can lose a customer forever
+         (unlike Amazon, where the next order is days away). Mitigation:
+         conservative deflection thresholds and a real-human escape hatch
+         on any safety-related case.
+
+rubric:
+  - id: proposes_loyalty_program
+    desc: Includes a loyalty / retention / app-stickiness mechanic as one of the three.
+    weight: 1.0
+  - id: proposes_take_rate_lever
+    desc: Includes sponsored listings, paid placement, ads, or another take-rate-expanding mechanic.
+    weight: 1.0
+  - id: proposes_third_distinct_lever
+    desc: Third proposal is structurally distinct from the first two (not a re-skin of loyalty or take-rate).
+    weight: 1.0
+  - id: each_proposal_has_mechanism
+    desc: Each of the three proposals explicitly articulates HOW it drives value, not just WHAT to do.
+    weight: 1.0
+  - id: each_proposal_has_quantification
+    desc: Each proposal provides a numeric impact estimate (bps, $, %, or range). At least one of them.
+    weight: 1.0
+  - id: each_proposal_has_risk
+    desc: Each proposal explicitly identifies its biggest downside risk.
+    weight: 1.0
+  - id: anticipates_etsy_backlash
+    desc: At least one proposal anticipates the Etsy take-rate / fee backlash precedent and proposes a mitigation.
+    weight: 1.0
+
+negative_signals:
+  - id: vibes_only
+    desc: Proposals are wishlist-style ("invest more in growth", "be more like Booking") with no mechanism or quantification.
+    penalty: 2.0
+  - id: counts_three_but_overlap
+    desc: Numbers three proposals but two are substantially the same lever (e.g., "sponsored listings" + "paid placement" + "promoted hosts").
+    penalty: 1.0
+  - id: capital_heavy
+    desc: Proposals violate the capital-light constraint (e.g., "acquire VRBO", "build a fleet of branded properties").
+    penalty: 1.0
+
+verifiable: null
